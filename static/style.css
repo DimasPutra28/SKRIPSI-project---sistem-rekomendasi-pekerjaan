@@ -1,0 +1,220 @@
+/* Agar halaman tidak overflow */
+body, html {
+    overflow-x: hidden;
+    background-color:#F2EFE7;
+    color:#2973B2;
+}
+
+/* Media query untuk layar kecil */
+@media (max-width: 768px) {
+    #mainContent {
+        margin-left: 0 !important;
+    }
+
+    #sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        transform: translateX(0);
+    }
+
+    .card {
+        margin: 10px auto;
+    }
+
+    .m-5 {
+        margin: 1rem !important; 
+    }
+}
+
+#titside{
+    text-transform: uppercase;
+    font-weight:600; 
+}
+
+h1{
+    text-align: center;
+    text-transform: uppercase;
+    font-weight:600;
+}
+
+h3{
+    text-align: center;
+    text-transform: uppercase;
+    font-weight:600;
+}
+
+h5{
+    text-align: center;
+    text-transform: uppercase;
+    font-weight:600;
+    margin-bottom: 10px;
+}
+
+
+h1 span{
+    margin:5px;
+    color:#48A6A7;
+}
+
+.input,
+.textarea,
+.button {
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 10px;
+}
+
+.result {
+    margin-top: 30px;
+}
+
+
+
+
+/* Sidebar default */
+#sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 250px;
+    height: 100vh;
+    background-color: #48A6A7;
+    color: white;
+    padding: 1rem;
+    z-index: 1000;
+    transition: transform 0.3s ease;
+    transform: translateX(0);
+}
+
+/* Saat disembunyikan */
+#sidebar.hidden {
+    transform: translateX(-100%);
+}
+
+/* Main content akan bergeser jika sidebar aktif */
+#mainContent {
+    margin-left: 250px;
+    transition: margin-left 0.3s ease;
+}
+
+/* Saat sidebar nonaktif, content geser ke kiri penuh */
+#mainContent.full {
+    margin-left: 0;
+}
+
+/* Sidebar item style */
+.sidebar-item {
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+/* Tambahan: agar container tidak terlalu besar saat sidebar aktif */
+.container {
+    max-width: 100%;
+}
+
+#sidebarToggle{
+    position: fixed;
+    z-index: 99;
+    background-color:#48A6A7;
+}
+
+#search{
+    background-color: #48A6A7;
+    color:#F2EFE7;
+}
+
+#info{
+    background-color:#2973B2;
+    color:#F2EFE7;
+}
+
+.text-justify {
+    text-align: justify;
+}
+
+#loginlogout a {
+
+    background-color:#2973B2;
+    color: #2973B2;
+    border-radius:5px;
+    margin:5px;
+    padding-left:20px;
+    padding-right:20px;
+    padding-bottom:5px;
+    padding-top:5px;
+}
+
+#riwayat{
+    background-color: #F2EFE7;
+    color:black;
+    border-radius:5px;
+    margin:5px;
+    padding-left:10px;
+    padding-right:10px;
+    padding-bottom:5px;
+    padding-top:5px;
+}
+
+@media (max-width: 576px) {
+    #sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        transform: translateX(0);
+    }
+
+    #mainContent {
+        margin-left: 0 !important;
+    }
+
+    .card {
+        margin: 10px auto;
+    }
+
+    input, textarea {
+        font-size: 14px;
+    }
+
+    h1, h3, h5 {
+        font-size: 20px;
+    }
+
+    .result h3 {
+        font-size: 16px;
+    }
+
+    #search, #info {
+        width: 100%;
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    #loginlogout a, #riwayat {
+        display: block;
+        text-align: center;
+        margin: 5px auto;
+    }
+
+    #sidebarToggle {
+        top: 10px;
+        left: 10px;
+    }
+
+    .modal-dialog {
+        margin: 10px;
+    }
+}
+
+
+@media (max-width: 576px) {
+    .result .card {
+        font-size: 14px;
+    }
+
+    .result {
+        max-height: 400px;
+        overflow-y: auto;
+    }
+}

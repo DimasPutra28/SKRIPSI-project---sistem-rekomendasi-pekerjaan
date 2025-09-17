@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rekomendasi Pekerjaan</title>
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-4Q6Gf2aSP4eDXB8Miphtr37CMZZQ5oXLH2yaXMJ2w8e2ZtHTl7GptT4jmndRuHDT"
+        crossorigin="anonymous" />
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <div id="sidebar">
+        <h2 id="titside" class="text-center mb-4"> <a href="/" style="text-decoration: none;color:#F2EFE7">AyoKerja<span style="color: black;">.id</span></a></h2>
+        <div class="sidebar-item mt-4 mb-5 text-center" id="loginlogout">
+            {% if session.get('user_id') %}
+                <a href="/logout" style="text-decoration: none; color: #F2EFE7;">Logout</a>
+            {% else %}
+                <a href="/login" style="text-decoration: none; color: #F2EFE7;" data-bs-toggle="modal" data-bs-target="#Modallogin" >Login</a>
+                <a href="/register" style="text-decoration: none; color: #F2EFE7;" data-bs-toggle="modal" data-bs-target="#ModalRegis">Register</a>
+            {% endif %}
+        </div>
+        <a href="/riwayat" style="text-decoration: none;"><div class="sidebar-item text-center" id="riwayat">Riwayat Pencarian</div></a>
+    </div>
+
+    <div class="modal fade" id="Modallogin" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">Login</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form method="POST" action="/login">
+                        <input type="text" class="form-control mb-2" name="username" placeholder="Username" required>
+                        <input type="password" class="form-control mb-2" name="password" placeholder="Password" required>
+                        <p>Belum Punya Akun ? <a style="text-decoration: none; color: black;font-weight: 500; color: #2973B2;" href="/register" data-bs-toggle="modal" data-bs-target="#ModalRegis">Daftar Disini</a></p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-primary">Login</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="ModalRegis" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">Register</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form method="POST" action="/register">
+                        <input type="text" class="form-control mb-2" name="username" placeholder="Username" required>
+                        <input type="password" class="form-control mb-2" name="password" placeholder="Password" required>
+                        <p>Sudah Punya Akun ? <a style="text-decoration: none; color: black;font-weight: 500; color: #2973B2;" href="/login" data-bs-toggle="modal" data-bs-target="#Modallogin">Login Disini</a></p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-primary">Register</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+
+    <div id="mainContent">
+        <button class="btn btn-secondary mx-1" id="sidebarToggle">☰</button>
+        <div class="container mt-4">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} alert-dismissible fade show mt-3 mx-3" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+                {% endif %}
+            {% endwith %}
+            <div class="d-flex justify-content-center align-items-center">
+                <h1>AyoKerja<span>.id</span></h1>
+                <button id="help" type="button" class="btn" data-bs-toggle="modal" data-bs-target="#modalhelp" data-bs-toggle="tooltip" data-bs-placement="top" title="Bantuan Penggunaan Sistem">
+                    <strong>?</strong>
+                </button>
+            </div>
+            <h5>Rekomendasi Pekerjaan untukmu yang masih pemula, Temukan Pekerjaanmu Disini!</h5>
+            <div class="row align-items-center">
+                <form method="POST">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <label class="form-label" style="font-weight: 700;">Pendidikan Terakhirmu:</label>
+                                <p>Silahkan Masukkan Pendidikan Terakhir Kamu Sesuai Contoh Pada kolom Input !</p>
+                                <input
+                                    type="text"
+                                    name="pendidikan"
+                                    id="pendidikan"
+                                    class="form-control"
+                                    required
+                                    placeholder="Contoh: S1 Teknik Informatika"
+                                    value="{{ request.form.pendidikan if request.form.pendidikan }}" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-12 mt-2">
+                        <div class="card">
+                            <div class="card-body">
+                                <label class="form-label" style="font-weight: 700;">Keterampilan yang Dimiliki:</label>
+                                <p>Silahkan Masukkan Keterampilan yang Kamu miliki Sesuai Contoh Pada kolom Input !</p>
+                                <textarea
+                                    name="keterampilan"
+                                    class="form-control"
+                                    id="keterampilan"
+                                    rows="4"
+                                    required
+                                    placeholder="Contoh: Menguasai microsoft office, software autocad, dan software komputer lainnya">{{ request.form.keterampilan if request.form.keterampilan }}</textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12 mt-2">
+                        <div class="card">
+                            <div class="card-body">
+                                <label class="form-label" style="font-weight: 700;">Pengalaman:</label>
+                                <p>Silahkan Masukkan Pengalaman yang Kamu miliki Sesuai Contoh Pada kolom Input !</p>
+                                <textarea
+                                    name="pengalaman"
+                                    class="form-control"
+                                    id="pengalaman"
+                                    rows="4"
+                                    required
+                                    placeholder="Contoh: Pengalaman dalam wiring Kabel selama 6 bulan">{{ request.form.pengalaman if request.form.pengalaman }}</textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mt-3">
+                        <div class="col-lg-3 mb-4">
+                            <button type="submit" class="btn" id="search">
+                                Cari Pekerjaan Anda
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal -->
+        <div class="modal fade" id="modalhelp" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="exampleModalLabel">Bantuan Penggunaan Sistem </h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                        <div class="modal-body">
+                        1. Silahkan Menggunakan Aplikasi ini <br>
+                        2. Masukkan Pendidikan terakhir Anda, Keterampilan yang anda miliki, dan Pengalaman yang anda miliki. <br>
+                        3. klik Cari rekomendasi <br>
+                        4. Anda Akan Mendapatkan 5 Rekomendasi Perkerjaan dari sistem ini <br>
+                        <br>
+                        Jika anda Melakukan Registrasi dan Login    , keuntungan yang didapat <br>
+                        - Rekomendasi Pekerjaan menjadi 10 Rekomendasi <br>
+                        - Riwayat pecarian Rekomendasi pekerjaan anda akan tersimpan di menu Riwayat Pencarian <br>
+                        </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        {% if rekomendasi %}
+        <div id="hasilRekomendasi" class="result">
+            {% if session.get('user_id') %}
+            <h3>Hasil 10 Rekomendasi Pekerjaan untuk Anda:</h3>
+            {% else %}
+            <h3>Hasil 5 Rekomendasi Pekerjaan untuk Anda:</h3>
+            {% endif %}
+            <div class="row">
+                {% for item in rekomendasi %}
+                    <div class=" col-lg-12">
+                        <div class="card text-center mt-2 mx-2">
+                            <div class="card-header">
+                                <h3 class="card-title mb-0"><b>{{ item.nama_pekerjaan }}</b></h3>
+                            </div>
+                            <div class="card-body">
+                                <h6 class="card-title">{{ item.kategori }} | {{ item.tipe_pekerjaan }}</h6>
+                                <p class="card-text">{{ item.nama_perusahaan }} | {{ item.lokasi }}</p>
+                                <button class="btn" id="info" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapse{{ loop.index }}" aria-expanded="false"
+                                    aria-controls="collapse{{ loop.index }}">
+                                    Info Selengkapnya
+                                </button>
+                                <div class="collapse mt-2 mb-2 text-start" id="collapse{{ loop.index }}">
+                                    <div class="card card-body text-justify">
+                                        <p><strong>Gaji dan Benefit:</strong> {{ item.gaji }} | {{ item.benefit }}</p>
+                                        <p><strong>Jam Kerja:</strong> {{ item.jam_kerja }}</p>
+                                        <p><strong>Pendidikan:</strong> {{ item.pendidikan }}</p>
+                                        <p><strong>tanggung Jawab:</strong></p>
+                                        <ul>
+                                            {% for tanggung_jawab in item.tanggung_jawab.split('\n') %}
+                                                <li>{{ tanggung_jawab }}</li>
+                                            {% endfor %}
+                                        </ul>
+                                        <p><strong>Keterampilan:</strong></p>
+                                        <ul>
+                                            {% for keterampilan in item.keterampilan.split('\n') %}
+                                                <li>{{ keterampilan }}</li>
+                                            {% endfor %}
+                                        </ul>
+                                        <p><strong>Kualifikasi:</strong></p>
+                                        <ul>
+                                            {% for kualifikasi in item.kualifikasi.split('\n') %}
+                                            <li>{{ kualifikasi }}</li>
+                                            {% endfor %}
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer text-body-secondary">
+                                {{ item.Skor_Kemiripan }}
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+        <button
+            class="btn btn-danger mx-2 mt-2 mb-2 "
+            onclick="window.location.href=window.location.href;">
+            Cari Kembali
+        </button>
+        {% endif %}
+    </div>
+
+    <script>  
+
+        document.addEventListener("DOMContentLoaded", function () {
+                // Inisialisasi semua tooltip
+                const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="modal"]'));
+                const tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+                    return new bootstrap.Tooltip(tooltipTriggerEl);
+                });
+
+                // Tampilkan tooltip secara otomatis di tombol help
+                const helpBtn = document.getElementById("help");
+                const helpTooltip = bootstrap.Tooltip.getInstance(helpBtn);
+
+                // Tampilkan tooltip secara otomatis
+                helpTooltip.show();
+
+                // Sembunyikan tooltip setelah beberapa detik
+                setTimeout(() => {
+                    helpTooltip.hide();
+                }, 2500); 
+            });
+
+        window.onload = function () {
+                const hasilSection = document.getElementById("hasilRekomendasi");
+                if (hasilSection) {
+                    hasilSection.scrollIntoView({ behavior: "smooth" });
+                }
+        };
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const sidebar = document.getElementById("sidebar");
+            const mainContent = document.getElementById("mainContent");
+            const toggleButton = document.getElementById("sidebarToggle");
+
+        toggleButton.addEventListener("click", () => {
+            sidebar.classList.toggle("hidden");
+            mainContent.classList.toggle("full");
+            });
+        });
+
+        const placeholderPendidikan = [
+            "Contoh 1: SMK jururan TKJ",
+            "Contoh 2: Diploma 3 Akuntansi",
+            "Contoh 3: SMA jurusan IPA",
+        ];
+
+        const placeholderKeterampilan = [
+            "Contoh 1: Menguasai keterampilan dalam videografi ",
+            "Contoh 2: keterampilan Input kiriman melalui komputer, keterampilan dalam microsoft excel",
+            "Contoh 3: Kemampuan komunikasi yang baik, Pengetahuan tentang kendaraan dan layanan yang ditawarkan oleh bengkel, Terampil dalam menggunakan alat-alat dan instrumen pemeliharaan. Memiliki pengetahuan yang baik tentang keselamatan dan prosedur kerja yang aman, Kemampuan komunikasi yang baik dan kemampuan bekerja dalam tim.",
+        ];
+
+        const placeholderPengalaman = [
+            "Contoh 1: Memiliki Pengalaman Jadi apoteker 1 tahun",
+            "Contoh 2: Pengalaman Min. 1 Tahun di Bidang F&B",
+            "Contoh 3: Fresh graduate",
+        ];
+
+        let index = 0;
+
+        setInterval(() => {
+            index = (index + 1) % placeholderPendidikan.length;
+            document.getElementById("pendidikan").placeholder =
+                placeholderPendidikan[index];
+            document.getElementById("keterampilan").placeholder =
+                placeholderKeterampilan[index];
+            document.getElementById("pengalaman").placeholder =
+                placeholderPengalaman[index];
+        }, 3000);
+    </script>
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-j1CDi7MgGQ12Z7Qab0qlWQ/Qqz24Gc6BM0thvEMVjHnfYGF0rmFCozFSxQBxwHKO"
+        crossorigin="anonymous"></script>
+</body>
